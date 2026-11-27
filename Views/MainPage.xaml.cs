@@ -4,9 +4,9 @@ namespace MauiApp.Views;
 
 public partial class MainPage : ContentPage
 {
-	public MainPage(MainViewModel viewModel)
-	{
-		InitializeComponent();
-		BindingContext = viewModel;
-	}
+    public MainPage()
+    {
+        InitializeComponent();
+        BindingContext = new MainViewModel();
+    }
 }
