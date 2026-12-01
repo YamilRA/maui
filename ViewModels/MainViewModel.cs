@@ -7,7 +7,8 @@ namespace MauiApp.ViewModels;
 
 public class MainViewModel : INotifyPropertyChanged
 {
-    private string _fahrenheitInput = string.Empty;
+    private bool _isFahrenheitToCelsius = true;
+    private string _temperatureInput = string.Empty;
     private string _resultText = "-- °C";
     private string _temperatureStatus = "Ingresa un valor para convertir";
     private string _formulaHint = string.Empty;
@@ -17,10 +18,15 @@ public class MainViewModel : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    public string FahrenheitInput
+    public string SourceUnitName => _isFahrenheitToCelsius ? "Fahrenheit (°F)" : "Celsius (°C)";
+    public string TargetUnitName => _isFahrenheitToCelsius ? "Celsius (°C)" : "Fahrenheit (°F)";
+    public string InputLabel => _isFahrenheitToCelsius ? "Temperatura en Fahrenheit" : "Temperatura en Celsius";
+    public string InputUnitSymbol => _isFahrenheitToCelsius ? "°F" : "°C";
+
+    public string TemperatureInput
     {
-        get => _fahrenheitInput;
-        set => SetProperty(ref _fahrenheitInput, value);
+        get => _temperatureInput;
+        set => SetProperty(ref _temperatureInput, value);
     }
 
     public string ResultText
@@ -60,17 +66,38 @@ public class MainViewModel : INotifyPropertyChanged
     }
 
     public ICommand ConvertCommand { get; }
+    public ICommand SwapCommand { get; }
 
     public MainViewModel()
     {
         ConvertCommand = new Command(ConvertTemperature);
+        SwapCommand = new Command(SwapUnits);
+    }
+
+    private void SwapUnits()
+    {
+        _isFahrenheitToCelsius = !_isFahrenheitToCelsius;
+
+        OnPropertyChanged(nameof(SourceUnitName));
+        OnPropertyChanged(nameof(TargetUnitName));
+        OnPropertyChanged(nameof(InputLabel));
+        OnPropertyChanged(nameof(InputUnitSymbol));
+
+        if (!string.IsNullOrWhiteSpace(TemperatureInput))
+        {
+            ConvertTemperature();
+        }
+        else
+        {
+            ResultText = _isFahrenheitToCelsius ? "-- °C" : "-- °F";
+        }
     }
 
     private void ConvertTemperature()
     {
-        var normalized = FahrenheitInput?.Trim().Replace(',', '.');
+        var normalized = TemperatureInput?.Trim().Replace(',', '.');
 
-        if (!double.TryParse(normalized, NumberStyles.Any, CultureInfo.InvariantCulture, out double fahrenheit))
+        if (!double.TryParse(normalized, NumberStyles.Any, CultureInfo.InvariantCulture, out double input))
         {
             ResultText = "Valor inválido";
             TemperatureStatus = "⚠️ Ingresa solo números";
@@ -79,21 +106,35 @@ public class MainViewModel : INotifyPropertyChanged
             return;
         }
 
-        double celsius = (fahrenheit - 32.0) * 5.0 / 9.0;
-        ResultText = $"{celsius:0.##} °C";
-        FormulaHint = $"{fahrenheit:0.##} °F equivalen a {celsius:0.##} °C";
+        double result;
+        double celsiusForTheme;
 
-        if (celsius <= 10)
+        if (_isFahrenheitToCelsius)
+        {
+            result = (input - 32.0) * 5.0 / 9.0;
+            celsiusForTheme = result;
+            ResultText = $"{result:0.##} °C";
+            FormulaHint = $"{input:0.##} °F equivalen a {result:0.##} °C";
+        }
+        else
+        {
+            result = (input * 9.0 / 5.0) + 32.0;
+            celsiusForTheme = input; 
+            ResultText = $"{result:0.##} °F";
+            FormulaHint = $"{input:0.##} °C equivalen a {result:0.##} °F";
+        }
+
+        if (celsiusForTheme <= 10)
         {
             TemperatureStatus = "❄️ Clima frío";
             ApplyTheme("#EFF6FF", "#93C5FD", "#1D4ED8");
         }
-        else if (celsius <= 24)
+        else if (celsiusForTheme <= 24)
         {
             TemperatureStatus = "🌤️ Clima templado";
             ApplyTheme("#ECFDF5", "#6EE7B7", "#047857");
         }
-        else if (celsius <= 32)
+        else if (celsiusForTheme <= 32)
         {
             TemperatureStatus = "☀️ Clima cálido";
             ApplyTheme("#FFF7ED", "#FDBA74", "#C2410C");
@@ -118,7 +159,12 @@ public class MainViewModel : INotifyPropertyChanged
             return false;
 
         backingStore = value;
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        OnPropertyChanged(propertyName);
         return true;
+    }
+
+    protected void OnPropertyChanged([CallerMemberName] string propertyName = "")
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

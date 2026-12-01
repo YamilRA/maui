@@ -5384,3 +5384,8 @@ C:\Users\YamilRA\maui\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.
 C:\Users\YamilRA\maui\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.XamlTapContract.dll
 C:\Users\YamilRA\maui\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.XamlTapContract.jlo.xml
 C:\Users\YamilRA\maui\obj\Debug\net10.0-android\android\assets\x86_64\Microsoft.VisualStudio.DesignTools.XamlTapContract.typemap.xml
+C:\Users\YamilRA\maui\bin\Debug\net10.0-android\Microsoft.Maui.Controls.HotReload.Forms.dll
+C:\Users\YamilRA\maui\bin\Debug\net10.0-android\Microsoft.VisualStudio.DesignTools.MobileTapContracts.dll
+C:\Users\YamilRA\maui\bin\Debug\net10.0-android\Microsoft.VisualStudio.DesignTools.TapContract.dll
+C:\Users\YamilRA\maui\bin\Debug\net10.0-android\Microsoft.VisualStudio.DesignTools.XamlTapContract.dll
+C:\Users\YamilRA\maui\obj\Debug\net10.0-android\MauiApp.csproj.Up2Date
