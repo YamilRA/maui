@@ -1,99 +1,36 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiApp.Views.MainPage"
-             Title="Inicio">
+             x:Class="MauiApp.Views.MainPage">
+
     <ScrollView>
-        <VerticalStackLayout Padding="20"
-                             Spacing="10">
-            <Label Text="Pide tu pizza"
-                   FontSize="26"
-                   HorizontalOptions="Center"/>
+        <VerticalStackLayout
+            Padding="30,40"
+            Spacing="20"
+            VerticalOptions="Center">
 
-            <Label Text="Tamaño:"
-                   FontAttributes="Bold"/>
-            <RadioButton x:Name="rdbChica"
-                         Content="Chica"
-                         GroupName="Tamaño"
-                         IsChecked="{Binding EsChica}"/>
-            <RadioButton x:Name="rdbMediana"
-                         Content="Mediana"
-                         GroupName="Tamaño"
-                         IsChecked="{Binding EsMediana}"/>
-            <RadioButton x:Name="rdbGrande"
-                         Content="Grande"
-                         GroupName="Tamaño"
-                         IsChecked="{Binding EsGrande}"/>
+            <Label
+                Text="Mi primera app"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
 
-            <Label Text="Ingredientes:"
-                   FontAttributes="Bold"/>
-            <Grid ColumnSpacing="20"
-                  RowSpacing="5">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
+            <Entry
+                Text="{Binding Nombre}"
+                Placeholder="Escribe tu nombre"
+                ReturnType="Done" />
 
-                <HorizontalStackLayout Grid.Row="0"
-                                       Grid.Column="0">
-                    <CheckBox x:Name="chkJamon"
-                              IsChecked="{Binding TieneJamon}"/>
-                    <Label Text="Jamón"
-                           VerticalOptions="Center"/>
-                </HorizontalStackLayout>
+            <Button
+                Text="Saludar"
+                Command="{Binding SaludarCommand}"
+                HorizontalOptions="Fill" />
 
-                <HorizontalStackLayout Grid.Row="0"
-                                       Grid.Column="1">
-                    <CheckBox x:Name="chkPepperoni"
-                              IsChecked="{Binding TienePepperoni}"/>
-                    <Label Text="Pepperoni"
-                           VerticalOptions="Center"/>
-                </HorizontalStackLayout>
+            <Label
+                Text="{Binding Resultado}"
+                FontSize="20"
+                HorizontalOptions="Center" />
 
-                <HorizontalStackLayout Grid.Row="1"
-                                       Grid.Column="0">
-                    <CheckBox x:Name="chkChampinones"
-                              IsChecked="{Binding TieneChampinones}"/>
-                    <Label Text="Champiñones"
-                           VerticalOptions="Center"/>
-                </HorizontalStackLayout>
-
-                <HorizontalStackLayout Grid.Row="1"
-                                       Grid.Column="1">
-                    <CheckBox x:Name="chkPimientos"
-                              IsChecked="{Binding TienePimientos}"/>
-                    <Label Text="Pimientos"
-                           VerticalOptions="Center"/>
-                </HorizontalStackLayout>
-
-                <HorizontalStackLayout Grid.Row="2"
-                                       Grid.Column="0">
-                    <CheckBox x:Name="chkPina"
-                              IsChecked="{Binding TienePina}"/>
-                    <Label Text="Piña"
-                           VerticalOptions="Center"/>
-                </HorizontalStackLayout>
-
-                <HorizontalStackLayout Grid.Row="2"
-                                       Grid.Column="1">
-                    <CheckBox x:Name="chkAceitunas"
-                              IsChecked="{Binding TieneAceitunas}"/>
-                    <Label Text="Aceitunas"
-                           VerticalOptions="Center"/>
-                </HorizontalStackLayout>
-            </Grid>
-
-            <Button Text="Ordenar"
-                    Command="{Binding OrdenarCommand}"/>
-
-            <Label x:Name="lblResumen"
-                   Text="{Binding ResumenOrden}"
-                   FontSize="18"/>
         </VerticalStackLayout>
     </ScrollView>
+
 </ContentPage>
