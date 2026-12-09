@@ -91,6 +91,9 @@
             <Button Text="Ordenar"
                     Command="{Binding OrdenarCommand}"/>
 
+            <Button Text="Limpiar"
+                    Command="{Binding LimpiarCommand}"/>
+
             <Label x:Name="lblResumen"
                    Text="{Binding ResumenOrden}"
                    FontSize="18"/>
